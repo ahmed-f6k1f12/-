@@ -1,0 +1,1967 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار مدخل العلوم التربوية</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Cairo', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 20px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+            line-height: 1.6;
+            direction: rtl;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(to right, #2c3e50, #4a6491);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+        }
+        
+        header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .book-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .progress-container {
+            background-color: #f0f0f0;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .progress-bar {
+            flex-grow: 1;
+            height: 10px;
+            background-color: #e0e0e0;
+            border-radius: 5px;
+            margin: 0 20px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(to right, #3498db, #2ecc71);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+        
+        .progress-text {
+            font-weight: bold;
+            color: #2c3e50;
+            white-space: nowrap;
+        }
+        
+        .question-counter {
+            background-color: #3498db;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+        
+        .content {
+            display: flex;
+            min-height: 600px;
+        }
+        
+        .questions-section {
+            flex: 3;
+            padding: 30px;
+            overflow-y: auto;
+            max-height: 600px;
+        }
+        
+        .question-card {
+            background-color: #f9f9f9;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-right: 5px solid #3498db;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .question-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+        }
+        
+        .question-card.active {
+            background-color: #e8f4fc;
+            border-right-color: #e74c3c;
+        }
+        
+        .question-number {
+            display: inline-block;
+            background-color: #3498db;
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 35px;
+            margin-left: 15px;
+            font-weight: bold;
+        }
+        
+        .question-text {
+            font-size: 1.2rem;
+            margin: 15px 0;
+            color: #2c3e50;
+        }
+        
+        .options-container {
+            margin-top: 20px;
+        }
+        
+        .option {
+            background-color: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+        }
+        
+        .option:hover {
+            background-color: #f0f7ff;
+            border-color: #3498db;
+        }
+        
+        .option.selected {
+            background-color: #d4edda;
+            border-color: #28a745;
+        }
+        
+        .option.incorrect {
+            background-color: #f8d7da;
+            border-color: #e74c3c;
+        }
+        
+        .option-label {
+            display: inline-block;
+            background-color: #f0f0f0;
+            color: #333;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 35px;
+            margin-left: 15px;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        
+        .option.selected .option-label {
+            background-color: #28a745;
+            color: white;
+        }
+        
+        .option.incorrect .option-label {
+            background-color: #e74c3c;
+            color: white;
+        }
+        
+        .option-text {
+            flex-grow: 1;
+        }
+        
+        .true-false-container {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .true-false-btn {
+            flex: 1;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            background-color: white;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+        }
+        
+        .true-false-btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .true-btn.selected {
+            background-color: #d4edda;
+            border-color: #28a745;
+            color: #28a745;
+        }
+        
+        .false-btn.selected {
+            background-color: #f8d7da;
+            border-color: #e74c3c;
+            color: #e74c3c;
+        }
+        
+        .true-btn.incorrect {
+            background-color: #f8d7da;
+            border-color: #e74c3c;
+            color: #e74c3c;
+        }
+        
+        .false-btn.incorrect {
+            background-color: #f8d7da;
+            border-color: #e74c3c;
+            color: #e74c3c;
+        }
+        
+        .navigation-section {
+            flex: 1;
+            background-color: #f8f9fa;
+            padding: 30px;
+            border-left: 1px solid #e0e0e0;
+        }
+        
+        .questions-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+        
+        .question-indicator {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: white;
+            border: 2px solid #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.2s;
+        }
+        
+        .question-indicator:hover {
+            transform: scale(1.1);
+        }
+        
+        .question-indicator.answered {
+            background-color: #28a745;
+            color: white;
+            border-color: #28a745;
+        }
+        
+        .question-indicator.current {
+            background-color: #3498db;
+            color: white;
+            border-color: #3498db;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .btn-prev {
+            background-color: #6c757d;
+            color: white;
+        }
+        
+        .btn-prev:hover {
+            background-color: #5a6268;
+        }
+        
+        .btn-next {
+            background-color: #17a2b8;
+            color: white;
+        }
+        
+        .btn-next:hover {
+            background-color: #138496;
+        }
+        
+        .btn-submit {
+            background-color: #28a745;
+            color: white;
+            width: 100%;
+            margin-top: 20px;
+            padding: 15px;
+        }
+        
+        .btn-submit:hover {
+            background-color: #218838;
+        }
+        
+        .btn-reset {
+            background-color: #e74c3c;
+            color: white;
+            width: 100%;
+            margin-top: 15px;
+            padding: 15px;
+        }
+        
+        .btn-reset:hover {
+            background-color: #c0392b;
+        }
+        
+        .result-container {
+            display: none;
+            padding: 40px;
+        }
+        
+        .result-card {
+            background: linear-gradient(135deg, #fdfcfb 0%, #e2d1c3 100%);
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .result-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+        
+        .score-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #3498db, #2ecc71);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 20px auto;
+            font-size: 1.8rem;
+            font-weight: bold;
+            box-shadow: 0 8px 15px rgba(52, 152, 219, 0.3);
+        }
+        
+        .score-text {
+            font-size: 2.5rem;
+        }
+        
+        .score-total {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .result-message {
+            font-size: 1.5rem;
+            margin: 20px 0;
+            color: #2c3e50;
+        }
+        
+        .result-details {
+            margin-top: 30px;
+            text-align: right;
+        }
+        
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px dashed #ddd;
+        }
+        
+        .timer {
+            background-color: #2c3e50;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            margin-top: 20px;
+        }
+        
+        .timer-icon {
+            margin-left: 10px;
+        }
+        
+        .question-type {
+            display: inline-block;
+            background-color: #ffc107;
+            color: #333;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-right: 10px;
+        }
+        
+        .true-false-explanation {
+            margin-top: 15px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            border-right: 4px solid #3498db;
+            display: none;
+        }
+        
+        .explanation-title {
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        
+        .show-explanation {
+            background: none;
+            border: none;
+            color: #3498db;
+            cursor: pointer;
+            font-size: 0.9rem;
+            margin-top: 10px;
+            text-decoration: underline;
+        }
+        
+        .wrong-questions-section {
+            margin-top: 40px;
+            text-align: right;
+        }
+        
+        .wrong-questions-title {
+            color: #e74c3c;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #e74c3c;
+            padding-bottom: 10px;
+        }
+        
+        .wrong-question-item {
+            background-color: #fff5f5;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-right: 5px solid #e74c3c;
+        }
+        
+        .wrong-question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .wrong-question-number {
+            background-color: #e74c3c;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        .wrong-question-text {
+            font-size: 1.1rem;
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+        
+        .answer-comparison {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .your-answer, .correct-answer {
+            padding: 12px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .your-answer {
+            background-color: #fee;
+            border-right: 4px solid #e74c3c;
+        }
+        
+        .correct-answer {
+            background-color: #dfd;
+            border-right: 4px solid #28a745;
+        }
+        
+        .answer-label {
+            font-weight: bold;
+            margin-left: 10px;
+            min-width: 120px;
+        }
+        
+        .explanation-box {
+            background-color: #e8f4fc;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            border-right: 4px solid #3498db;
+        }
+        
+        .show-wrong-answers-btn {
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .show-wrong-answers-btn:hover {
+            background-color: #c0392b;
+        }
+        
+        @media (max-width: 992px) {
+            .content {
+                flex-direction: column;
+            }
+            
+            .navigation-section {
+                border-left: none;
+                border-top: 1px solid #e0e0e0;
+            }
+            
+            .questions-grid {
+                grid-template-columns: repeat(10, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .questions-grid {
+                grid-template-columns: repeat(5, 1fr);
+            }
+            
+            header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .question-text {
+                font-size: 1.1rem;
+            }
+            
+            .true-false-container {
+                flex-direction: column;
+            }
+            
+            .wrong-question-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+        }
+    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="book-icon">
+                <i class="fas fa-book-open"></i>
+            </div>
+            <h1>اختبار مدخل العلوم التربوية</h1>
+            <p>اختبار شامل لأسئلة مادة مدخل العلوم التربوية - الجزء الأول والثاني</p>
+            <div class="timer">
+                <span class="timer-icon"><i class="fas fa-clock"></i></span>
+                <span id="timer">01:00:00</span>
+            </div>
+        </header>
+        
+        <div class="progress-container">
+            <div class="progress-text">التقدم</div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="question-counter" id="questionCounter">سؤال 1 من 85</div>
+        </div>
+        
+        <div class="content" id="testContent">
+            <div class="questions-section" id="questionsSection">
+                <!-- سيتم إضافة الأسئلة ديناميكياً بواسطة JavaScript -->
+            </div>
+            
+            <div class="navigation-section">
+                <h3 style="margin-bottom: 20px; color: #2c3e50; text-align: center;">التنقل بين الأسئلة</h3>
+                <div class="questions-grid" id="questionsGrid">
+                    <!-- سيتم إضافة أزرار الأسئلة ديناميكياً -->
+                </div>
+                
+                <div class="controls">
+                    <button class="btn btn-prev" id="prevBtn">
+                        <i class="fas fa-arrow-right" style="margin-right: 8px;"></i> السابق
+                    </button>
+                    <button class="btn btn-next" id="nextBtn">
+                        التالي <i class="fas fa-arrow-left" style="margin-left: 8px;"></i>
+                    </button>
+                </div>
+                
+                <button class="btn btn-submit" id="submitBtn">
+                    <i class="fas fa-paper-plane" style="margin-left: 8px;"></i> إنهاء الاختبار وعرض النتيجة
+                </button>
+                
+                <button class="btn btn-reset" id="resetBtn">
+                    <i class="fas fa-redo" style="margin-left: 8px;"></i> إعادة بدء الاختبار
+                </button>
+            </div>
+        </div>
+        
+        <div class="result-container" id="resultContainer">
+            <div class="result-card">
+                <div class="result-icon">
+                    <i class="fas fa-trophy" style="color: #FFD700;"></i>
+                </div>
+                <h2 style="color: #2c3e50; text-align: center;">نتيجة اختبار مدخل العلوم التربوية</h2>
+                
+                <div class="score-circle">
+                    <div class="score-text" id="scoreText">0</div>
+                    <div class="score-total">من 85</div>
+                </div>
+                
+                <div class="result-message" id="resultMessage"></div>
+                
+                <div class="result-details">
+                    <div class="detail-item">
+                        <span>عدد الأسئلة:</span>
+                        <span style="font-weight: bold;">85 سؤال</span>
+                    </div>
+                    <div class="detail-item">
+                        <span>الإجابات الصحيحة:</span>
+                        <span style="font-weight: bold; color: #28a745;" id="correctAnswers">0</span>
+                    </div>
+                    <div class="detail-item">
+                        <span>الإجابات الخاطئة:</span>
+                        <span style="font-weight: bold; color: #e74c3c;" id="wrongAnswers">0</span>
+                    </div>
+                    <div class="detail-item">
+                        <span>الأسئلة غير المجابة:</span>
+                        <span style="font-weight: bold; color: #6c757d;" id="unanswered">85</span>
+                    </div>
+                    <div class="detail-item">
+                        <span>النسبة المئوية:</span>
+                        <span style="font-weight: bold; color: #3498db;" id="percentage">0%</span>
+                    </div>
+                    <div class="detail-item">
+                        <span>الوقت المستغرق:</span>
+                        <span style="font-weight: bold;" id="timeTaken">00:00:00</span>
+                    </div>
+                </div>
+                
+                <!-- قسم عرض الأسئلة الخاطئة -->
+                <div class="wrong-questions-section" id="wrongQuestionsSection" style="display: none;">
+                    <h3 class="wrong-questions-title">
+                        <i class="fas fa-exclamation-circle" style="margin-left: 10px;"></i>
+                        الأسئلة التي أخطأت فيها
+                    </h3>
+                    <div id="wrongQuestionsList"></div>
+                </div>
+                
+                <button class="btn btn-reset" id="retryBtn" style="margin-top: 30px;">
+                    <i class="fas fa-redo" style="margin-left: 8px;"></i> حاول مرة أخرى
+                </button>
+                
+                <button class="show-wrong-answers-btn" id="showWrongAnswersBtn" style="display: none;">
+                    <i class="fas fa-list" style="margin-left: 8px;"></i> عرض الأسئلة الخاطئة
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // أسئلة مدخل العلوم التربوية - الجزء الأول: صح وخطأ (60 سؤال)
+        const trueFalseQuestions = [
+            {
+                id: 1,
+                question: "اهداف التربية ثابتة وغير متغيرة.",
+                correctAnswer: false,
+                explanation: "أهداف التربية تتغير بتغير المجتمعات والحاجات الإنسانية."
+            },
+            {
+                id: 2,
+                question: "التربية عند العرب في الجاهلية أطلق عليها التربية الثقافية.",
+                correctAnswer: false,
+                explanation: "التربية في الجاهلية كانت تربية قبلية وعشائرية تركز على الفروسية والشجاعة."
+            },
+            {
+                id: 3,
+                question: "جون ديوي من أبرز المربين والمفكرين في العصور الوسطى.",
+                correctAnswer: false,
+                explanation: "جون ديوي (1859-1952) فيلسوف وعالم تربوي أمريكي من العصر الحديث."
+            },
+            {
+                id: 4,
+                question: "يقصد بالتربية في العصور الحديثة المعارف والمعلومات التي يتعلمها الأفراد.",
+                correctAnswer: false,
+                explanation: "التربية في العصور الحديثة تشمل النمو الشامل للفرد (معرفيًا ووجدانيًا ومهاريًا)."
+            },
+            {
+                id: 5,
+                question: "دراسة المجتمع ضروري عند التخطيط التعليمي والتربوي.",
+                correctAnswer: true,
+                explanation: "فهم المجتمع واحتياجاته أساسي لوضع السياسات التربوية المناسبة."
+            },
+            {
+                id: 6,
+                question: "التربية عملية اجتماعية تنظر إلى الاتصال من منظوره الفردي وتنمية ضمن أطر اجتماعية.",
+                correctAnswer: true,
+                explanation: "التربية عملية اجتماعية تهتم بالفرد في إطاره الاجتماعي."
+            },
+            {
+                id: 7,
+                question: "التربية لا تختلف باختلاف الزمان والمكان.",
+                correctAnswer: false,
+                explanation: "التربية تختلف باختلاف الثقافات والأزمنة والمجتمعات."
+            },
+            {
+                id: 8,
+                question: "تركز التربية على كم المعلومات والمعارف التي يكتسبها المتعلم.",
+                correctAnswer: false,
+                explanation: "التربية الحديثة تركز على النمو الشامل وليس فقط كم المعلومات."
+            },
+            {
+                id: 9,
+                question: "دعم العلاقات الاجتماعية والاتصالات من وظائف التربية.",
+                correctAnswer: true,
+                explanation: "من وظائف التربية تنمية العلاقات الاجتماعية والاتصالات الفعالة."
+            },
+            {
+                id: 10,
+                question: "كان الهدف من التربية اليونانية القديمة تنمية القيم والاتجاهات.",
+                correctAnswer: false,
+                explanation: "التربية اليونانية (في إسبرطة) ركزت على التدريب العسكري والفروسية."
+            },
+            {
+                id: 11,
+                question: "البيئة الثقافية تشمل العموميات والخصوصيات والمتغيرات.",
+                correctAnswer: true,
+                explanation: "البيئة الثقافية تشمل العناصر المشتركة والخاصة والمتغيرة."
+            },
+            {
+                id: 12,
+                question: "الأداء من صور السلوك الواضح الذي يمكن ملاحظته وقياسه.",
+                correctAnswer: true,
+                explanation: "الأداء سلوك ظاهري يمكن ملاحظته وقياسه وتقويمه."
+            },
+            {
+                id: 13,
+                question: "منهج النشاط لا يراعي ميول المتعلمين وحاجاتهم.",
+                correctAnswer: false,
+                explanation: "منهج النشاط يركز على ميول وحاجات المتعلمين كمحور للعملية التعليمية."
+            },
+            {
+                id: 14,
+                question: "العادات والتقاليد والقيم ومظاهر السلوك تعرف بالثقافة التربوية.",
+                correctAnswer: true,
+                explanation: "هذه العناصر تشكل جزءًا مهمًا من الثقافة التربوية للمجتمع."
+            },
+            {
+                id: 15,
+                question: "المدرسة مؤسسة اجتماعية توفر بيئة لمساعدة الأطفال لفهم الحياة السياسية.",
+                correctAnswer: true,
+                explanation: "المدرسة كمؤسسة اجتماعية تساعد في التنشئة الاجتماعية والسياسية."
+            },
+            {
+                id: 16,
+                question: "تسعى التربية المعاصرة إلى الربط بين التخصص النظري والعمل.",
+                correctAnswer: true,
+                explanation: "التربية المعاصرة تدمج بين الجانب النظري والتطبيق العملي."
+            },
+            {
+                id: 17,
+                question: "يرى ديوي أن التربية ظاهرة طبيعية في الجنس البشري.",
+                correctAnswer: true,
+                explanation: "جون ديوي يرى أن التربية عملية طبيعية في نمو الإنسان."
+            },
+            {
+                id: 18,
+                question: "ركز منهج المواد الدراسية على الجوانب المعرفية والوجدانية والمهارية.",
+                correctAnswer: false,
+                explanation: "منهج المواد الدراسية التقليدي يركز على الجانب المعرفي فقط."
+            },
+            {
+                id: 19,
+                question: "التعلم هو سلسلة من التغييرات في سلوك الفرد.",
+                correctAnswer: true,
+                explanation: "التعلم يؤدي إلى تغييرات دائمة في سلوك الفرد."
+            },
+            {
+                id: 20,
+                question: "يقصد بالمنهج قديما مجموعة الخبرات التربوية التي توفرها المدرسة لتلاميذها.",
+                correctAnswer: false,
+                explanation: "المنهج قديما كان يعني مجموعة المواد الدراسية المقررة فقط."
+            },
+            {
+                id: 21,
+                question: "عرض أرسطو معظم آرائه التربوية في كتابه القوانين والسياسة.",
+                correctAnswer: false,
+                explanation: "أفلاطون هو من عرض آراءه التربوية في كتابي الجمهورية والقوانين."
+            },
+            {
+                id: 22,
+                question: "التربية عامل مهم في التنمية التاريخية للشعوب.",
+                correctAnswer: true,
+                explanation: "التربية تلعب دورًا أساسيًا في تطور الشعوب وتحضرها."
+            },
+            {
+                id: 23,
+                question: "التربية الحديثة تنظر إلى العملية التربوية على أنها عملية فردية واجتماعية وإنسانية.",
+                correctAnswer: true,
+                explanation: "التربية الحديثة شاملة للجوانب الفردية والاجتماعية والإنسانية."
+            },
+            {
+                id: 24,
+                question: "معرفة المجتمع ومكوناته ونظمه يساعد التربويين في وضع السياسات التربوية.",
+                correctAnswer: true,
+                explanation: "فهم المجتمع أساسي لوضع سياسات تربوية فعالة."
+            },
+            {
+                id: 25,
+                question: "البيئة الثقافية تتضمن الأفراد والفنون والمجتمع.",
+                correctAnswer: true,
+                explanation: "البيئة الثقافية تشمل الأفراد ومخرجاتهم الثقافية والمجتمع."
+            },
+            {
+                id: 26,
+                question: "التربية تهتم بالجوانب العقلية والنفسية والخلقية للفرد.",
+                correctAnswer: true,
+                explanation: "التربية تهتم بالنمو الشامل للفرد عقليًا ونفسيًا وأخلاقيًا."
+            },
+            {
+                id: 27,
+                question: "التربية عملية تشاركية تقتصر على المدرسة والبيت.",
+                correctAnswer: false,
+                explanation: "التربية عملية تشاركية تشمل المدرسة والبيت والمجتمع بأسره."
+            },
+            {
+                id: 28,
+                question: "تسهم التربية في حفظ التراث الثقافي للمجتمع.",
+                correctAnswer: true,
+                explanation: "من وظائف التربية نقل التراث الثقافي وحفظه للأجيال القادمة."
+            },
+            {
+                id: 29,
+                question: "التربية غير المقصودة هي التربية من خلال المدارس والجامعات.",
+                correctAnswer: false,
+                explanation: "التربية غير المقصودة تتم خارج المؤسسات التعليمية الرسمية."
+            },
+            {
+                id: 30,
+                question: "نقل الأنماط السلوكية من جيل إلى جيل يعتبر من أهداف التربية.",
+                correctAnswer: true,
+                explanation: "نقل القيم والعادات بين الأجيال من وظائف التربية الأساسية."
+            },
+            {
+                id: 31,
+                question: "التعليم هو مجهود شخص لمعونة آخر على التعلم.",
+                correctAnswer: true,
+                explanation: "التعليم عملية مساعدة منظمّة لتسهيل عملية التعلم."
+            },
+            {
+                id: 32,
+                question: "يقصد بالمنهج قديما مجموعة المواد الدراسية المقررة.",
+                correctAnswer: true,
+                explanation: "المنهج التقليدي يعني المواد الدراسية المقررة فقط."
+            },
+            {
+                id: 33,
+                question: "الأساس العلمية والاقتصادية والسياسية من أسس بناء المناهج.",
+                correctAnswer: false,
+                explanation: "أسس بناء المناهج تشمل: الاجتماعي، النفسي، المعرفي، الفلسفي."
+            },
+            {
+                id: 34,
+                question: "يراعي منهج المواد الدراسية بحاجات وخصائص المتعلمين.",
+                correctAnswer: false,
+                explanation: "منهج المواد الدراسية التقليدي لا يراعي حاجات المتعلمين."
+            },
+            {
+                id: 35,
+                question: "يقوم المنهج المحوري على أسس جعل الحاجات المشتركة للمتعلمين محورا للدراسة.",
+                correctAnswer: true,
+                explanation: "المنهج المحوري يركز على الحاجات المشتركة للمتعلمين كمحور للدراسة."
+            },
+            {
+                id: 36,
+                question: "من وظائف المدرسة التربوية تبسيط تراث الأمة المتراكم.",
+                correctAnswer: true,
+                explanation: "المدرسة تقوم بتبسيط التراث الثقافي وتقديمه بطريقة مناسبة للمتعلمين."
+            },
+            {
+                id: 37,
+                question: "الثقافة تركيب مكون من المعارف والعقائد والفن والأخلاق والعادات.",
+                correctAnswer: true,
+                explanation: "الثقافة تشمل جميع مكونات حياة المجتمع المادية والمعنوية."
+            },
+            {
+                id: 38,
+                question: "مناهج النشاط تجعل من المادة الدراسية محورا لها.",
+                correctAnswer: false,
+                explanation: "مناهج النشاط تجعل من المتعلم وحاجاته محور العملية التعليمية."
+            },
+            {
+                id: 39,
+                question: "عناصر الثقافة تحدد هوية الفرد والمجتمع وتمايزه عن غيره من المجتمعات.",
+                correctAnswer: true,
+                explanation: "الثقافة تميز المجتمعات وتشكل هويتها الخاصة."
+            },
+            {
+                id: 40,
+                question: "التعلم يمكن ملاحظته وقياسه دائماً بصورة مباشرة.",
+                correctAnswer: false,
+                explanation: "بعض جوانب التعلم (كالوجدانية) لا يمكن قياسها مباشرة."
+            },
+            {
+                id: 41,
+                question: "التربية المعاصرة تعتمد على التربية الثقافية للفرد.",
+                correctAnswer: true,
+                explanation: "التربية المعاصرة تركز على التنشئة الثقافية الشاملة."
+            },
+            {
+                id: 42,
+                question: "تعتبر المدرسة الكيان الوحيد والمسئول عن التربية في المجتمع.",
+                correctAnswer: false,
+                explanation: "التربية مسؤولية مشتركة بين المدرسة والأسرة والمجتمع."
+            },
+            {
+                id: 43,
+                question: "كان فرانسيس بيكون يعتمد على الطريقة الاستقرائية في البحث.",
+                correctAnswer: true,
+                explanation: "فرانسيس بيكون (1561-1626) دعا إلى المنهج الاستقرائي في البحث العلمي."
+            },
+            {
+                id: 44,
+                question: "تتفق مفاهيم التربية بين جميع الفلاسفة والعلماء.",
+                correctAnswer: false,
+                explanation: "مفاهيم التربية تختلف بين الفلاسفة والمربين عبر العصور."
+            },
+            {
+                id: 45,
+                question: "التربية في العصور الوسطى كانت تركز على الجانب الديني.",
+                correctAnswer: true,
+                explanation: "التربية في العصور الوسطى في أوروبا كانت دينية في أساسها."
+            },
+            {
+                id: 46,
+                question: "البيئة الثقافية لا تؤثر على النظام التربوي.",
+                correctAnswer: false,
+                explanation: "البيئة الثقافية تؤثر بشكل كبير على النظام التربوي وأهدافه."
+            },
+            {
+                id: 47,
+                question: "التربية في إسبرطة كانت تربية حضارية تهتم بالعلوم والآداب.",
+                correctAnswer: false,
+                explanation: "التربية في إسبرطة كانت عسكرية تركز على التدريب القتالي."
+            },
+            {
+                id: 48,
+                question: "الثقافة تتسم بأنها ثابتة ولا تتغير عبر الزمن.",
+                correctAnswer: false,
+                explanation: "الثقافة ديناميكية تتغير وتتطور مع الزمن."
+            },
+            {
+                id: 49,
+                question: "التربية في العصر الحديث تهتم بالنمو الشامل للفرد.",
+                correctAnswer: true,
+                explanation: "التربية الحديثة شاملة للجوانب المعرفية والوجدانية والمهارية."
+            },
+            {
+                id: 50,
+                question: "البيئة الثقافية تتضمن الدين والعادات والتقاليد واللغة والفنون وطرق التفكير.",
+                correctAnswer: true,
+                explanation: "هذه جميعها عناصر أساسية في البيئة الثقافية."
+            },
+            {
+                id: 51,
+                question: "مناهج المواد الدراسية ركزت بشكل متوازن على الجوانب النظرية والعملية.",
+                correctAnswer: false,
+                explanation: "مناهج المواد الدراسية التقليدية ركزت على الجانب النطري أكثر."
+            },
+            {
+                id: 52,
+                question: "من وظائف المدرسة التربوية نقل التراث الحضاري.",
+                correctAnswer: true,
+                explanation: "نقل التراث الحضاري من جيل لآخر من وظائف المدرسة الأساسية."
+            },
+            {
+                id: 53,
+                question: "كليفورد غيرتز يرى أن الثقافة هي كل ما يصنعه الإنسان في بيئته الاجتماعية.",
+                correctAnswer: true,
+                explanation: "غيرتز من أبرز علماء الأنثروبولوجيا الذين درسوا الثقافة."
+            },
+            {
+                id: 54,
+                question: "الثقافة تتسم بأنها ثابتة ولا تتغير عبر الزمن.",
+                correctAnswer: false,
+                explanation: "الثقافة ديناميكية وقابلة للتغير والتطور."
+            },
+            {
+                id: 55,
+                question: "التعلم هو سلسلة من التغيرات في سلوك الفرد.",
+                correctAnswer: true,
+                explanation: "التعلم عملية تؤدي إلى تغيرات في السلوك."
+            },
+            {
+                id: 56,
+                question: "العولمة لا تؤثر على الهوية الثقافية.",
+                correctAnswer: false,
+                explanation: "العولمة تؤثر بشكل كبير على الهويات الثقافية المحلية."
+            },
+            {
+                id: 57,
+                question: "الأساس النفسي في بناء المنهج يراعي الفروق الفردية بين التلاميذ.",
+                correctAnswer: true,
+                explanation: "الأسس النفسية تهتم بخصائص المتعلمين والفروق الفردية بينهم."
+            },
+            {
+                id: 58,
+                question: "من خصائص الثقافة أنها فطرية.",
+                correctAnswer: false,
+                explanation: "الثقافة مكتسبة وليست فطرية، تنتقل بالتعلم الاجتماعي."
+            },
+            {
+                id: 59,
+                question: "من الخصائص المهنية للمعلم أن ينوع في أساليب تدريسه.",
+                correctAnswer: true,
+                explanation: "تنويع أساليب التدريس من الكفايات المهنية للمعلم الناجح."
+            },
+            {
+                id: 60,
+                question: "التطور التكنولوجي والثورة المعرفية من التحديات المعاصرة التي تواجه المعلم.",
+                correctAnswer: true,
+                explanation: "المعلم المعاصر يواجه تحديات التطور التكنولوجي السريع."
+            }
+        ];
+
+        // أسئلة الاختيار من متعدد (25 سؤال)
+        const mcqQuestions = [
+            {
+                id: 1,
+                question: "يرى الأثينيون قديما أن الغرض من التربية هو:",
+                options: [
+                    "تكوين المواطن العسكري",
+                    "خلق الشجاعة والبسالة والتقشف",
+                    "إعداد المواطن القوي بدنياً",
+                    "إعداد النشء للحياة العملية"
+                ],
+                correctAnswer: 3,
+                explanation: "التربية في أثينا كانت تهدف إلى إعداد النشء للحياة العملية والمشاركة المدنية."
+            },
+            {
+                id: 2,
+                question: "معظم آراء أفلاطون عن التربية كانت في:",
+                options: [
+                    "كتابه القوانين والسياسة",
+                    "كتابه السياسة والجمهورية",
+                    "كتابه الأخلاق والسياسة",
+                    "كتابه الجمهورية والقوانين"
+                ],
+                correctAnswer: 3,
+                explanation: "أفلاطون عرض أفكاره التربوية في كتابيه الشهيرين: الجمهورية والقوانين."
+            },
+            {
+                id: 3,
+                question: "تعرف التربية بأنها:",
+                options: [
+                    "مساعدة الفرد على تحقيق ذاته حتى يبلغ كماله المادي والروحي",
+                    "مساعدة الفرد على تحسين مستواه الاجتماعي والاقتصادي",
+                    "تنشئة الفرد قادر على اكتساب المعلومات والمعارف",
+                    "تنشئة الأفراد القادرين على العيش في المجتمع"
+                ],
+                correctAnswer: 0,
+                explanation: "التعريف الشامل للتربية يركز على تحقيق الذات والكمال المادي والروحي."
+            },
+            {
+                id: 4,
+                question: "ما يلي من وظائف التربية ماعدا:",
+                options: [
+                    "التعديل في مكونات التراث الثقافي",
+                    "إعداد القوانين التي تحكم المجتمع",
+                    "تزويد الفرد بالمعلومات الحديثة",
+                    "اكتساب الفرد خبرات اجتماعية"
+                ],
+                correctAnswer: 1,
+                explanation: "إعداد القوانين ليست من وظائف التربية المباشرة، بل من وظائف السلطة التشريعية."
+            },
+            {
+                id: 5,
+                question: "ما يلي من ضروريات التربية للمجتمع ماعدا:",
+                options: [
+                    "تحسين المستوى الاقتصادي",
+                    "تعزيز التراث الثقافي",
+                    "البيئة كثيرة التعقيد والتغير",
+                    "الارتقاء بالمستوى الخلقي"
+                ],
+                correctAnswer: 2,
+                explanation: "البيئة المتغيرة تعتبر تحدياً وليست ضرورة للتربية."
+            },
+            {
+                id: 6,
+                question: "ما يأتي من أهداف التربية ماعدا:",
+                options: [
+                    "نقل الأنماط السلوكية من جيل إلى جيل",
+                    "التطبيع مع الفرد والجماعة",
+                    "إعداد المواطن الصالح للمجتمع",
+                    "تكوين فرد ديمقراطي"
+                ],
+                correctAnswer: 1,
+                explanation: "التطبيع مع الفرد والجماعة ليس هدفاً رئيسياً للتربية."
+            },
+            {
+                id: 7,
+                question: "كل ما يلي من عناصر الثقافة ماعدا:",
+                options: [
+                    "اللغة",
+                    "الجنس والقومية",
+                    "النظام الديمقراطي",
+                    "النظام الاقتصادي والسياسي"
+                ],
+                correctAnswer: 1,
+                explanation: "الجنس والقومية من الخصائص البيولوجية وليست عناصر ثقافية."
+            },
+            {
+                id: 8,
+                question: "كانت التربية عملية إعداد النشء للحياة إعداد تلقائياً في:",
+                options: [
+                    "التربية الإسلامية",
+                    "التربية المسيحية",
+                    "الجاهلية عند العرب",
+                    "التربية في العصور الوسطى"
+                ],
+                correctAnswer: 2,
+                explanation: "في الجاهلية كانت التربية تلقائية وغير منظمة."
+            },
+            {
+                id: 9,
+                question: "من الحركات المستحدثة في العملية التربوية:",
+                options: [
+                    "تنمية مفاهيم ومبادئ التعلم الذاتي",
+                    "التنمية الشاملة للفرد والمجتمع",
+                    "التوسع في استخدام التقنيات التربوية",
+                    "كل ما سبق"
+                ],
+                correctAnswer: 3,
+                explanation: "جميع هذه العناصر من مستحدثات العملية التربوية المعاصرة."
+            },
+            {
+                id: 10,
+                question: "عند وضع أي منهج تراعي القيم الاجتماعية التالية ماعدا:",
+                options: [
+                    "احترام وتقدير كل عضو من أعضاء المجتمع",
+                    "تكافؤ الفرص بين أفراد المجتمع",
+                    "إعادة النظر في المباني المدرسية القديمة",
+                    "تنمية استعدادات كل فرد على حدة"
+                ],
+                correctAnswer: 2,
+                explanation: "إعادة النظر في المباني المدرسية ليست من القيم الاجتماعية بل من الجوانب المادية."
+            },
+            {
+                id: 11,
+                question: "تنبثق النظم التربوية من:",
+                options: [
+                    "نظام الحكم السائد في المجتمع",
+                    "نظام التعليم بالمدرسة",
+                    "نظام الاختبارات والامتحانات",
+                    "نظام التقويم التربوي"
+                ],
+                correctAnswer: 0,
+                explanation: "النظم التربوية تنبثق من نظام الحكم السائد وفلسفة المجتمع."
+            },
+            {
+                id: 12,
+                question: "تشمل البيئة الثقافية:",
+                options: [
+                    "الدين والعادات والتقاليد",
+                    "اللغة والفنون وطرق التفكير",
+                    "وسائل الاتصال والمواصلات",
+                    "كل ما سبق"
+                ],
+                correctAnswer: 3,
+                explanation: "البيئة الثقافية تشمل جميع العناصر المادية والمعنوية للمجتمع."
+            },
+            {
+                id: 13,
+                question: "ما يلي من أسس بناء المناهج ماعدا:",
+                options: [
+                    "الأساس الاقتصادي",
+                    "الأساس النفسي",
+                    "الأساس الاجتماعي",
+                    "الأساس المعرفي"
+                ],
+                correctAnswer: 0,
+                explanation: "الأساس الاقتصادي ليس من أسس بناء المناهج الرئيسية."
+            },
+            {
+                id: 14,
+                question: "يصَنَّف التعلم من حيث أهدافه ونتائجه إلى ما يلي ما عدا:",
+                options: [
+                    "تعلم معرفي ولفظي",
+                    "تعلم سلوكي ومهاري",
+                    "تعلم عقلي ووجداني",
+                    "تعلم حركي واجتماعي"
+                ],
+                correctAnswer: 0,
+                explanation: "التصنيف الصحيح يشمل: معرفي، وجداني، نفسحركي."
+            },
+            {
+                id: 15,
+                question: "أصبح ينظر إلى العملية التربوية على أنها:",
+                options: [
+                    "عملية ديمقراطية إنسانية",
+                    "عملية الاهتمام بالأفراد والمؤسسات",
+                    "عملية فردية واجتماعية وإنسانية",
+                    "عملية الاهتمام بالجماعات والأفراد"
+                ],
+                correctAnswer: 2,
+                explanation: "التربية الحديثة عملية شاملة: فردية واجتماعية وإنسانية."
+            },
+            {
+                id: 16,
+                question: "يُصنف التعلم من حيث أهدافه ونتائجه إلى ما يلي ما عدا:",
+                options: [
+                    "تعلم معرفي ولفظي",
+                    "تعلم سلوكي ومهاري",
+                    "تعلم عقلي ووجداني",
+                    "تعلم حركي واجتماعي"
+                ],
+                correctAnswer: 0,
+                explanation: "التصنيف الشامل: المجال المعرفي، الوجداني، النفسحركي."
+            },
+            {
+                id: 17,
+                question: "المنهج بمفهومه الحديث هو:",
+                options: [
+                    "مجموعة المقررات الدراسية",
+                    "مجموعة الدراسات التربوية",
+                    "مجموعة المقررات النظرية والعملية",
+                    "مجموعة الخبرات التربوية المخططة"
+                ],
+                correctAnswer: 3,
+                explanation: "المنهج الحديث يعني جميع الخبرات التربوية المخططة داخل المدرسة وخارجها."
+            },
+            {
+                id: 18,
+                question: "ما يلي من وظائف المدرسة في العملية التربوية ماعدا:",
+                options: [
+                    "تعليم التلاميذ احترام النظام والقانون",
+                    "مراعاة الفروق الفردية بين التلاميذ",
+                    "اكتساب المعارف العلمية الحديثة",
+                    "تنمية الحس الذوقي والفني للجمال"
+                ],
+                correctAnswer: 1,
+                explanation: "مراعاة الفروق الفردية من مبادئ التدريس وليست وظيفة أساسية للمدرسة."
+            },
+            {
+                id: 19,
+                question: "مناهج النشاط تهتم بـ:",
+                options: [
+                    "ميل المتعلمين وحاجاتهم",
+                    "كم المعارف التي يكتسبها التلاميذ",
+                    "الكتب الدراسية المقررة",
+                    "نتائج الامتحانات والاختبارات"
+                ],
+                correctAnswer: 0,
+                explanation: "مناهج النشاط تركز على ميول وحاجات المتعلمين كمحور للعملية التعليمية."
+            },
+            {
+                id: 20,
+                question: "من المستويات المادية الثقافية:",
+                options: [
+                    "المستوى القيمي",
+                    "الصناعات البدوية والحرفية",
+                    "العادات والتقاليد",
+                    "ثقافة الطبقات الاجتماعية"
+                ],
+                correctAnswer: 1,
+                explanation: "الصناعات البدوية والحرفية من العناصر المادية للثقافة."
+            },
+            {
+                id: 21,
+                question: "من أهم المفكرين في الحضارة اليونانية:",
+                options: [
+                    "جون ديوي",
+                    "أرسطو",
+                    "بيكون",
+                    "هيربارت"
+                ],
+                correctAnswer: 1,
+                explanation: "أرسطو (384-322 ق.م) من أعظم فلاسفة اليونان وأكثرهم تأثيراً في الفكر التربوي."
+            },
+            {
+                id: 22,
+                question: "التربية في أثينا كانت تهتم بـ:",
+                options: [
+                    "الجانب العسكري",
+                    "الجانب الرياضي",
+                    "العلوم والآداب",
+                    "السياسة"
+                ],
+                correctAnswer: 2,
+                explanation: "أثينا اهتمت بالعلوم والفنون والآداب كجزء من تربية المواطن الشامل."
+            },
+            {
+                id: 23,
+                question: "من أعلام الفكر التربوي الذي ركز على التعلم بالممارسة:",
+                options: [
+                    "أفلاطون",
+                    "أرسطو",
+                    "فرانسيس بيكون",
+                    "جون ديوي"
+                ],
+                correctAnswer: 3,
+                explanation: "جون ديوي (1859-1952) أشهر من ركز على التعلم بالممارسة والتعلم النشط."
+            },
+            {
+                id: 24,
+                question: "من التحديات التي يواجهها المعلم المعاصر أيضاً:",
+                options: [
+                    "تطور البحث العلمي في كل المجالات",
+                    "ضعف المناهج الدراسية",
+                    "قلة الاهتمام بالأنشطة",
+                    "زيادة أعداد الطلاب"
+                ],
+                correctAnswer: 0,
+                explanation: "تطور البحث العلمي السريع من أبرز تحديات المعلم المعاصر."
+            },
+            {
+                id: 25,
+                question: "المنهج بالمعنى التقليدي هو:",
+                options: [
+                    "مجموعة الخبرات التربوية",
+                    "مجموعة المواد الدراسية المقررة التي يحفظها التلاميذ",
+                    "الأنشطة والوسائل التعليمية",
+                    "طرق وأساليب التدريس"
+                ],
+                correctAnswer: 1,
+                explanation: "المنهج التقليدي يعني المواد الدراسية المقررة فقط."
+            }
+        ];
+
+        // دمج جميع الأسئلة
+        const allQuestions = [...trueFalseQuestions, ...mcqQuestions];
+        
+        // متغيرات التطبيق
+        let currentQuestion = 0;
+        let userAnswers = new Array(allQuestions.length).fill(null);
+        let testSubmitted = false;
+        let timer = 3600; // 60 دقيقة بالثواني
+        let timerInterval;
+        let wrongQuestions = [];
+        
+        // تهيئة التطبيق
+        document.addEventListener('DOMContentLoaded', function() {
+            initApp();
+            startTimer();
+        });
+        
+        // تهيئة التطبيق
+        function initApp() {
+            renderQuestions();
+            renderQuestionIndicators();
+            updateProgress();
+            setupEventListeners();
+        }
+        
+        // عرض الأسئلة
+        function renderQuestions() {
+            const questionsSection = document.getElementById('questionsSection');
+            questionsSection.innerHTML = '';
+            
+            allQuestions.forEach((q, index) => {
+                const questionCard = document.createElement('div');
+                questionCard.className = `question-card ${index === currentQuestion ? 'active' : ''}`;
+                questionCard.id = `question-${index}`;
+                
+                // تحديد نوع السؤال
+                const isTrueFalse = index < trueFalseQuestions.length;
+                const questionType = isTrueFalse ? 'صح/خطأ' : 'اختيار من متعدد';
+                
+                let optionsHTML = '';
+                
+                if (isTrueFalse) {
+                    // أسئلة صح/خطأ
+                    const isTrueSelected = userAnswers[index] === true;
+                    const isFalseSelected = userAnswers[index] === false;
+                    
+                    optionsHTML = `
+                        <div class="true-false-container">
+                            <button class="true-false-btn true-btn ${isTrueSelected ? 'selected' : ''}" 
+                                    onclick="selectTrueFalse(${index}, true)">
+                                <i class="fas fa-check" style="margin-left: 8px;"></i> صحيح
+                            </button>
+                            <button class="true-false-btn false-btn ${isFalseSelected ? 'selected' : ''}" 
+                                    onclick="selectTrueFalse(${index}, false)">
+                                <i class="fas fa-times" style="margin-left: 8px;"></i> خطأ
+                            </button>
+                        </div>
+                        <button class="show-explanation" onclick="toggleExplanation(${index})">
+                            <i class="fas fa-info-circle" style="margin-left: 5px;"></i> عرض التفسير
+                        </button>
+                        <div class="true-false-explanation" id="explanation-${index}">
+                            <div class="explanation-title">التفسير:</div>
+                            <div>${q.explanation}</div>
+                        </div>
+                    `;
+                } else {
+                    // أسئلة الاختيار من متعدد
+                    q.options.forEach((option, optIndex) => {
+                        const isSelected = userAnswers[index] === optIndex;
+                        optionsHTML += `
+                            <div class="option ${isSelected ? 'selected' : ''}" onclick="selectAnswer(${index}, ${optIndex})">
+                                <div class="option-label">${String.fromCharCode(65 + optIndex)}</div>
+                                <div class="option-text">${option}</div>
+                            </div>
+                        `;
+                    });
+                    
+                    optionsHTML += `
+                        <button class="show-explanation" onclick="toggleExplanation(${index})">
+                            <i class="fas fa-info-circle" style="margin-left: 5px;"></i> عرض التفسير
+                        </button>
+                        <div class="true-false-explanation" id="explanation-${index}">
+                            <div class="explanation-title">التفسير:</div>
+                            <div>${q.explanation}</div>
+                        </div>
+                    `;
+                }
+                
+                questionCard.innerHTML = `
+                    <div>
+                        <span class="question-type">${questionType}</span>
+                        <span class="question-number">${q.id}</span>
+                        <span style="color: #666;">سؤال</span>
+                    </div>
+                    <div class="question-text">${q.question}</div>
+                    <div class="options-container">
+                        ${optionsHTML}
+                    </div>
+                `;
+                
+                questionsSection.appendChild(questionCard);
+            });
+        }
+        
+        // عرض مؤشرات الأسئلة
+        function renderQuestionIndicators() {
+            const questionsGrid = document.getElementById('questionsGrid');
+            questionsGrid.innerHTML = '';
+            
+            allQuestions.forEach((q, index) => {
+                const indicator = document.createElement('div');
+                indicator.className = `question-indicator ${userAnswers[index] !== null ? 'answered' : ''} ${index === currentQuestion ? 'current' : ''}`;
+                indicator.textContent = q.id;
+                indicator.onclick = () => goToQuestion(index);
+                questionsGrid.appendChild(indicator);
+            });
+        }
+        
+        // تحديث شريط التقدم
+        function updateProgress() {
+            const answeredCount = userAnswers.filter(answer => answer !== null).length;
+            const progressPercentage = (answeredCount / allQuestions.length) * 100;
+            
+            document.getElementById('progressFill').style.width = `${progressPercentage}%`;
+            document.getElementById('questionCounter').textContent = `سؤال ${currentQuestion + 1} من ${allQuestions.length}`;
+        }
+        
+        // إعداد مستمعي الأحداث
+        function setupEventListeners() {
+            document.getElementById('prevBtn').addEventListener('click', () => {
+                if (currentQuestion > 0) {
+                    goToQuestion(currentQuestion - 1);
+                }
+            });
+            
+            document.getElementById('nextBtn').addEventListener('click', () => {
+                if (currentQuestion < allQuestions.length - 1) {
+                    goToQuestion(currentQuestion + 1);
+                }
+            });
+            
+            document.getElementById('submitBtn').addEventListener('click', submitTest);
+            document.getElementById('resetBtn').addEventListener('click', resetTest);
+            document.getElementById('retryBtn').addEventListener('click', resetTest);
+            document.getElementById('showWrongAnswersBtn').addEventListener('click', toggleWrongQuestions);
+        }
+        
+        // الانتقال إلى سؤال معين
+        function goToQuestion(index) {
+            currentQuestion = index;
+            
+            // تحديث عرض الأسئلة
+            document.querySelectorAll('.question-card').forEach((card, i) => {
+                if (i === index) {
+                    card.classList.add('active');
+                } else {
+                    card.classList.remove('active');
+                }
+            });
+            
+            // تحديث مؤشرات الأسئلة
+            document.querySelectorAll('.question-indicator').forEach((indicator, i) => {
+                if (i === index) {
+                    indicator.classList.add('current');
+                } else {
+                    indicator.classList.remove('current');
+                }
+            });
+            
+            // التمرير إلى السؤال الحالي
+            document.getElementById(`question-${index}`).scrollIntoView({
+                behavior: 'smooth',
+                block: 'center'
+            });
+            
+            updateProgress();
+        }
+        
+        // اختيار إجابة لأسئلة الاختيار من متعدد
+        function selectAnswer(questionIndex, answerIndex) {
+            if (testSubmitted) return;
+            
+            userAnswers[questionIndex] = answerIndex;
+            
+            // تحديث عرض السؤال
+            const questionCard = document.getElementById(`question-${questionIndex}`);
+            const options = questionCard.querySelectorAll('.option');
+            
+            options.forEach((option, optIndex) => {
+                if (optIndex === answerIndex) {
+                    option.classList.add('selected');
+                } else {
+                    option.classList.remove('selected');
+                }
+            });
+            
+            // تحديث مؤشر السؤال
+            const indicators = document.querySelectorAll('.question-indicator');
+            if (indicators[questionIndex]) {
+                indicators[questionIndex].classList.add('answered');
+            }
+            
+            updateProgress();
+            
+            // إخفاء التفسير إذا كان ظاهراً
+            const explanation = document.getElementById(`explanation-${questionIndex}`);
+            if (explanation) {
+                explanation.style.display = 'none';
+            }
+            
+            // الانتقال تلقائياً للسؤال التالي إذا لم يكن الأخير
+            if (questionIndex === currentQuestion && currentQuestion < allQuestions.length - 1) {
+                setTimeout(() => goToQuestion(currentQuestion + 1), 500);
+            }
+        }
+        
+        // اختيار إجابة لأسئلة صح/خطأ
+        function selectTrueFalse(questionIndex, answer) {
+            if (testSubmitted) return;
+            
+            userAnswers[questionIndex] = answer;
+            
+            // تحديث عرض السؤال
+            const questionCard = document.getElementById(`question-${questionIndex}`);
+            const trueBtn = questionCard.querySelector('.true-btn');
+            const falseBtn = questionCard.querySelector('.false-btn');
+            
+            if (answer === true) {
+                trueBtn.classList.add('selected');
+                falseBtn.classList.remove('selected');
+            } else {
+                falseBtn.classList.add('selected');
+                trueBtn.classList.remove('selected');
+            }
+            
+            // تحديث مؤشر السؤال
+            const indicators = document.querySelectorAll('.question-indicator');
+            if (indicators[questionIndex]) {
+                indicators[questionIndex].classList.add('answered');
+            }
+            
+            updateProgress();
+            
+            // إخفاء التفسير إذا كان ظاهراً
+            const explanation = document.getElementById(`explanation-${questionIndex}`);
+            if (explanation) {
+                explanation.style.display = 'none';
+            }
+            
+            // الانتقال تلقائياً للسؤال التالي إذا لم يكن الأخير
+            if (questionIndex === currentQuestion && currentQuestion < allQuestions.length - 1) {
+                setTimeout(() => goToQuestion(currentQuestion + 1), 500);
+            }
+        }
+        
+        // تبديل عرض التفسير
+        function toggleExplanation(questionIndex) {
+            const explanation = document.getElementById(`explanation-${questionIndex}`);
+            if (explanation) {
+                if (explanation.style.display === 'block') {
+                    explanation.style.display = 'none';
+                } else {
+                    explanation.style.display = 'block';
+                }
+            }
+        }
+        
+        // بدء المؤقت
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                timer--;
+                
+                const hours = Math.floor(timer / 3600);
+                const minutes = Math.floor((timer % 3600) / 60);
+                const seconds = timer % 60;
+                
+                document.getElementById('timer').textContent = 
+                    `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                
+                if (timer <= 0) {
+                    clearInterval(timerInterval);
+                    submitTest();
+                }
+            }, 1000);
+        }
+        
+        // تقديم الاختبار
+        function submitTest() {
+            clearInterval(timerInterval);
+            testSubmitted = true;
+            
+            // حساب النتيجة وجمع الأسئلة الخاطئة
+            let correctCount = 0;
+            let wrongCount = 0;
+            let unansweredCount = 0;
+            wrongQuestions = [];
+            
+            userAnswers.forEach((answer, index) => {
+                if (answer === null) {
+                    unansweredCount++;
+                } else {
+                    const question = allQuestions[index];
+                    const isTrueFalse = index < trueFalseQuestions.length;
+                    let isCorrect = false;
+                    
+                    if (isTrueFalse) {
+                        // سؤال صح/خطأ
+                        isCorrect = (answer === question.correctAnswer);
+                    } else {
+                        // سؤال اختيار من متعدد
+                        isCorrect = (answer === question.correctAnswer);
+                    }
+                    
+                    if (isCorrect) {
+                        correctCount++;
+                    } else {
+                        wrongCount++;
+                        // جمع معلومات السؤال الخاطئ
+                        wrongQuestions.push({
+                            index: index,
+                            question: question,
+                            userAnswer: answer,
+                            isTrueFalse: isTrueFalse
+                        });
+                    }
+                }
+            });
+            
+            const score = correctCount;
+            const percentage = Math.round((correctCount / allQuestions.length) * 100);
+            
+            // تحديث عناصر النتيجة
+            document.getElementById('scoreText').textContent = score;
+            document.getElementById('correctAnswers').textContent = correctCount;
+            document.getElementById('wrongAnswers').textContent = wrongCount;
+            document.getElementById('unanswered').textContent = unansweredCount;
+            document.getElementById('percentage').textContent = `${percentage}%`;
+            
+            // حساب الوقت المستغرق
+            const timeTaken = 3600 - timer;
+            const hoursTaken = Math.floor(timeTaken / 3600);
+            const minutesTaken = Math.floor((timeTaken % 3600) / 60);
+            const secondsTaken = timeTaken % 60;
+            
+            document.getElementById('timeTaken').textContent = 
+                `${hoursTaken.toString().padStart(2, '0')}:${minutesTaken.toString().padStart(2, '0')}:${secondsTaken.toString().padStart(2, '0')}`;
+            
+            // عرض رسالة النتيجة
+            let message = "";
+            if (percentage >= 90) {
+                message = "ممتاز! لديك معرفة ممتازة بمبادئ العلوم التربوية!";
+            } else if (percentage >= 70) {
+                message = "جيد جداً! لديك فهم قوي لأساسيات العلوم التربوية";
+            } else if (percentage >= 50) {
+                message = "مستوى متوسط. تحتاج إلى مراجعة بعض المفاهيم التربوية";
+            } else {
+                message = "يجب أن تدرس أكثر عن مدخل العلوم التربوية";
+            }
+            
+            document.getElementById('resultMessage').textContent = message;
+            
+            // إخفاء قسم الاختبار وإظهار النتيجة
+            document.getElementById('testContent').style.display = 'none';
+            document.getElementById('resultContainer').style.display = 'block';
+            
+            // عرض أو إخفاء زر عرض الأسئلة الخاطئة
+            const showWrongAnswersBtn = document.getElementById('showWrongAnswersBtn');
+            if (wrongQuestions.length > 0) {
+                showWrongAnswersBtn.style.display = 'block';
+            } else {
+                showWrongAnswersBtn.style.display = 'none';
+            }
+            
+            // عرض الإجابات الصحيحة والخاطئة في الأسئلة
+            showCorrectAnswers();
+        }
+        
+        // عرض الإجابات الصحيحة والخاطئة بعد التصحيح
+        function showCorrectAnswers() {
+            allQuestions.forEach((q, index) => {
+                const questionCard = document.getElementById(`question-${index}`);
+                if (!questionCard) return;
+                
+                const userAnswer = userAnswers[index];
+                const isTrueFalse = index < trueFalseQuestions.length;
+                
+                if (userAnswer !== null) {
+                    let isCorrect = false;
+                    if (isTrueFalse) {
+                        isCorrect = (userAnswer === q.correctAnswer);
+                    } else {
+                        isCorrect = (userAnswer === q.correctAnswer);
+                    }
+                    
+                    if (!isCorrect) {
+                        if (isTrueFalse) {
+                            // سؤال صح/خطأ
+                            const trueBtn = questionCard.querySelector('.true-btn');
+                            const falseBtn = questionCard.querySelector('.false-btn');
+                            
+                            if (userAnswer === true) {
+                                trueBtn.classList.remove('selected');
+                                trueBtn.classList.add('incorrect');
+                            } else {
+                                falseBtn.classList.remove('selected');
+                                falseBtn.classList.add('incorrect');
+                            }
+                            
+                            // إظهار الزر الصحيح
+                            if (q.correctAnswer === true) {
+                                trueBtn.classList.add('selected');
+                            } else {
+                                falseBtn.classList.add('selected');
+                            }
+                        } else {
+                            // سؤال اختيار من متعدد
+                            const options = questionCard.querySelectorAll('.option');
+                            
+                            options.forEach((option, optIndex) => {
+                                if (optIndex === userAnswer) {
+                                    option.classList.remove('selected');
+                                    option.classList.add('incorrect');
+                                }
+                                if (optIndex === q.correctAnswer) {
+                                    option.classList.add('selected');
+                                }
+                            });
+                        }
+                    }
+                }
+            });
+        }
+        
+        // عرض الأسئلة الخاطئة
+        function displayWrongQuestions() {
+            const wrongQuestionsList = document.getElementById('wrongQuestionsList');
+            wrongQuestionsList.innerHTML = '';
+            
+            if (wrongQuestions.length === 0) {
+                wrongQuestionsList.innerHTML = '<p style="text-align: center; color: #666;">لا توجد أسئلة خاطئة</p>';
+                return;
+            }
+            
+            wrongQuestions.forEach((wrongItem, idx) => {
+                const question = wrongItem.question;
+                const userAnswer = wrongItem.userAnswer;
+                const isTrueFalse = wrongItem.isTrueFalse;
+                
+                const wrongQuestionItem = document.createElement('div');
+                wrongQuestionItem.className = 'wrong-question-item';
+                
+                // عنوان السؤال
+                const header = document.createElement('div');
+                header.className = 'wrong-question-header';
+                header.innerHTML = `
+                    <div class="wrong-question-number">${idx + 1}</div>
+                    <span style="color: #666;">${isTrueFalse ? 'سؤال صح/خطأ' : 'سؤال اختيار من متعدد'}</span>
+                `;
+                wrongQuestionItem.appendChild(header);
+                
+                // نص السؤال
+                const questionText = document.createElement('div');
+                questionText.className = 'wrong-question-text';
+                questionText.textContent = question.question;
+                wrongQuestionItem.appendChild(questionText);
+                
+                // قسم المقارنة بين الإجابات
+                const comparison = document.createElement('div');
+                comparison.className = 'answer-comparison';
+                
+                // إجابتك
+                const yourAnswerDiv = document.createElement('div');
+                yourAnswerDiv.className = 'your-answer';
+                let yourAnswerText = '';
+                
+                if (isTrueFalse) {
+                    yourAnswerText = userAnswer ? 'صحيح' : 'خطأ';
+                } else {
+                    const optionLetter = String.fromCharCode(65 + userAnswer);
+                    yourAnswerText = `${optionLetter}. ${question.options[userAnswer]}`;
+                }
+                
+                yourAnswerDiv.innerHTML = `
+                    <span class="answer-label">إجابتك:</span>
+                    <span>${yourAnswerText}</span>
+                `;
+                comparison.appendChild(yourAnswerDiv);
+                
+                // الإجابة الصحيحة
+                const correctAnswerDiv = document.createElement('div');
+                correctAnswerDiv.className = 'correct-answer';
+                let correctAnswerText = '';
+                
+                if (isTrueFalse) {
+                    correctAnswerText = question.correctAnswer ? 'صحيح' : 'خطأ';
+                } else {
+                    const optionLetter = String.fromCharCode(65 + question.correctAnswer);
+                    correctAnswerText = `${optionLetter}. ${question.options[question.correctAnswer]}`;
+                }
+                
+                correctAnswerDiv.innerHTML = `
+                    <span class="answer-label">الإجابة الصحيحة:</span>
+                    <span>${correctAnswerText}</span>
+                `;
+                comparison.appendChild(correctAnswerDiv);
+                
+                wrongQuestionItem.appendChild(comparison);
+                
+                // التفسير
+                if (question.explanation) {
+                    const explanationBox = document.createElement('div');
+                    explanationBox.className = 'explanation-box';
+                    explanationBox.innerHTML = `
+                        <div class="explanation-title">التفسير:</div>
+                        <div>${question.explanation}</div>
+                    `;
+                    wrongQuestionItem.appendChild(explanationBox);
+                }
+                
+                wrongQuestionsList.appendChild(wrongQuestionItem);
+            });
+        }
+        
+        // تبديل عرض الأسئلة الخاطئة
+        function toggleWrongQuestions() {
+            const wrongQuestionsSection = document.getElementById('wrongQuestionsSection');
+            const showWrongAnswersBtn = document.getElementById('showWrongAnswersBtn');
+            
+            if (wrongQuestionsSection.style.display === 'none' || wrongQuestionsSection.style.display === '') {
+                // عرض الأسئلة الخاطئة
+                displayWrongQuestions();
+                wrongQuestionsSection.style.display = 'block';
+                showWrongAnswersBtn.innerHTML = '<i class="fas fa-times" style="margin-left: 8px;"></i> إخفاء الأسئلة الخاطئة';
+                showWrongAnswersBtn.scrollIntoView({ behavior: 'smooth' });
+            } else {
+                // إخفاء الأسئلة الخاطئة
+                wrongQuestionsSection.style.display = 'none';
+                showWrongAnswersBtn.innerHTML = '<i class="fas fa-list" style="margin-left: 8px;"></i> عرض الأسئلة الخاطئة';
+            }
+        }
+        
+        // إعادة تعيين الاختبار
+        function resetTest() {
+            // إعادة تعيين المتغيرات
+            currentQuestion = 0;
+            userAnswers = new Array(allQuestions.length).fill(null);
+            testSubmitted = false;
+            timer = 3600;
+            wrongQuestions = [];
+            
+            // إعادة تعيين العرض
+            document.getElementById('testContent').style.display = 'flex';
+            document.getElementById('resultContainer').style.display = 'none';
+            document.getElementById('wrongQuestionsSection').style.display = 'none';
+            document.getElementById('showWrongAnswersBtn').innerHTML = '<i class="fas fa-list" style="margin-left: 8px;"></i> عرض الأسئلة الخاطئة';
+            
+            // إعادة تعيين المؤقت
+            clearInterval(timerInterval);
+            document.getElementById('timer').textContent = "01:00:00";
+            startTimer();
+            
+            // إعادة تعيين الأسئلة
+            initApp();
+        }
+        
+        // جعل الدوال متاحة عالمياً
+        window.selectAnswer = selectAnswer;
+        window.selectTrueFalse = selectTrueFalse;
+        window.toggleExplanation = toggleExplanation;
+    </script>
+</body>
+</html>
